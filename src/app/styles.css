@@ -1,25 +1,30 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource/ibm-plex-sans-condensed/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
 
 :root {
-  color: #f4e7c3;
-  background: #111315;
-  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  color: var(--cream);
+  background: var(--case);
+  font-family: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;
   color-scheme: dark;
-  --panel: #202327;
-  --panel-raised: #282c31;
-  --line: #484c52;
-  --subdued: #b8bbc0;
-  --cream: #f4e7c3;
-  --amber: #f2c14e;
+  --case: #161614;
+  --display-font:
+    'IBM Plex Sans Condensed', 'IBM Plex Sans Variable', sans-serif;
+  --numeric-font: 'IBM Plex Mono', monospace;
+  --panel: #262623;
+  --panel-raised: #33332f;
+  --line: #464640;
+  --subdued: #aaa99f;
+  --cream: #e8e3d5;
+  --amber: #e8a849;
   --cyan: #67dbe5;
   --red: #f15b68;
   --green: #6bc77d;
-  --shadow: 0 1.35rem 3.5rem rgb(0 0 0 / 32%);
-  --hardware-surface: linear-gradient(180deg, #42474e, #2b2f34);
+  --shadow: 0 0.45rem 1rem rgb(0 0 0 / 24%);
+  --hardware-surface: linear-gradient(180deg, #454540, var(--panel-raised));
   --hardware-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 12%), 0 0.18rem 0.3rem rgb(0 0 0 / 30%);
+    inset 0 1px 0 rgb(255 255 255 / 8%), 0 0.18rem 0.3rem rgb(0 0 0 / 30%);
 
   /* The brand header pins as a compact band: it scrolls up by
      --brand-collapse, then sticks with only its bottom edge showing while the
@@ -48,20 +53,15 @@
 html {
   overflow-x: clip;
   scroll-padding-top: calc(var(--brand-pinned-height) + 1rem);
-  background: #111315;
+  background: var(--case);
 }
 
 body {
   min-height: 100vh;
   margin: 0;
   overflow-x: clip;
-  background:
-    radial-gradient(circle at 82% 0%, rgb(113 86 36 / 18%), transparent 30rem),
-    linear-gradient(rgb(255 255 255 / 1.5%) 1px, transparent 1px), #111315;
-  background-size:
-    auto,
-    100% 4px,
-    auto;
+  background: linear-gradient(rgb(255 255 255 / 0.8%) 1px, transparent 1px) 0
+    0 / 100% 4px;
 }
 
 button,
@@ -102,7 +102,8 @@ p {
 h1,
 h2,
 h3 {
-  font-family: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+  font-family: var(--display-font);
+  font-weight: 600;
 }
 
 .app-shell {
@@ -121,13 +122,13 @@ h3 {
   margin-bottom: clamp(0.9rem, 2.4vw, 1.5rem);
   padding: var(--brand-pad-top) clamp(0rem, 2vw, 1.4rem) var(--brand-pad-bottom);
   overflow: hidden;
-  border-bottom: 1px solid #3d4146;
+  border-bottom: 1px solid var(--line);
 
   /* is-compact is set from scroll in App.tsx. The page glow shows through
      at the top, and the spread shadow carries the band to the viewport
      edges once content can slide underneath. */
-  background: rgb(17 19 21 / 0%);
-  box-shadow: 0 0 0 100vmax rgb(17 19 21 / 0%);
+  background: rgb(22 22 20 / 0%);
+  box-shadow: 0 0 0 100vmax rgb(22 22 20 / 0%);
   clip-path: inset(0 -100vmax);
   transition:
     background-color 0.3s ease,
@@ -135,17 +136,17 @@ h3 {
 }
 
 .brand-header.is-compact {
-  background: #111315;
-  box-shadow: 0 0 0 100vmax #111315;
+  background: var(--case);
+  box-shadow: 0 0 0 100vmax var(--case);
 }
 
 .section-kicker {
   margin: 0 0 0.5rem;
-  color: #c7c9cc;
-  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  color: var(--cream);
+  font-family: var(--display-font);
   font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -260,8 +261,8 @@ h3 {
   color: #17191d;
   background: var(--amber);
   border: 0;
-  border-radius: 0.35rem;
-  font-weight: 800;
+  border-radius: 0.25rem;
+  font-weight: 700;
 }
 
 .player-layout {
@@ -279,9 +280,9 @@ h3 {
 .meter-panel {
   min-width: 0;
   padding: clamp(1rem, 2.4vw, 1.6rem);
-  background: linear-gradient(145deg, #25292e, #1d2024);
+  background: linear-gradient(145deg, #2a2a27, var(--panel));
   border: 1px solid var(--line);
-  border-radius: 0.8rem;
+  border-radius: 0.45rem;
   box-shadow: var(--shadow);
 }
 
@@ -315,14 +316,14 @@ h3 {
       #070809 0.08rem 0.18rem,
       transparent 0.2rem
     ),
-    linear-gradient(160deg, #26282a 0%, #111315 45%, #08090a 100%);
+    linear-gradient(160deg, #292925, #191917 65%, #131311);
   border: 2px solid #070809;
-  border-top-color: #55595d;
-  border-radius: 0.55rem;
+  border-top-color: #585850;
+  border-radius: 0.45rem;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 12%),
+    inset 0 1px 0 rgb(255 255 255 / 8%),
     inset 0 -0.35rem 0.8rem rgb(0 0 0 / 48%),
-    0 1.35rem 3.5rem rgb(0 0 0 / 42%);
+    var(--shadow);
 }
 
 .meter-panel::before {
@@ -331,7 +332,7 @@ h3 {
   z-index: -1;
   height: 0.65rem;
   content: '';
-  background: linear-gradient(180deg, #333638, #111315 72%);
+  background: linear-gradient(180deg, #33332f, var(--case) 72%);
   border: 1px solid #060708;
   border-radius: 0.3rem 0.3rem 0 0;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 15%);
@@ -365,10 +366,10 @@ h3 {
   height: 1.9rem;
   padding: 0.32rem;
   place-items: center;
-  color: #e7e4dc;
+  color: var(--cream);
   background: var(--hardware-surface);
-  border: 1px solid #555b62;
-  border-radius: 0.35rem;
+  border: 1px solid #5a5a52;
+  border-radius: 0.25rem;
   box-shadow: var(--hardware-shadow);
   transition:
     background 120ms ease,
@@ -387,7 +388,7 @@ h3 {
 }
 
 .deck-maximize-button:active {
-  background: #23272c;
+  background: var(--panel);
   box-shadow: inset 0 0.12rem 0.2rem rgb(0 0 0 / 38%);
 }
 
@@ -517,7 +518,7 @@ h3 {
 .on-air-progress > span {
   display: block;
   height: 100%;
-  background: rgb(242 193 78 / 48%);
+  background: rgb(232 168 73 / 48%);
 }
 
 .on-air-label {
@@ -548,7 +549,7 @@ h3 {
   background: #ff3949;
   box-shadow:
     inset 0 0.08rem 0.12rem rgb(255 255 255 / 45%),
-    0 0 0 2px #111315,
+    0 0 0 2px var(--case),
     0 0 0.8rem #ff3949;
   animation: on-air-pulse 1.5s ease-in-out infinite;
 }
@@ -565,13 +566,13 @@ h3 {
   grid-template-columns: 1.7rem 2.6rem minmax(0, 1fr);
   gap: 0.7rem;
   padding: 0.95rem 0;
-  border-top: 1px solid #383c41;
+  border-top: 1px solid #3c3c36;
 }
 
 .track-row.selected {
   margin-inline: -0.65rem;
   padding-inline: 0.65rem;
-  background: rgb(242 193 78 / 4%);
+  background: rgb(232 168 73 / 4%);
   border-radius: 0.25rem;
 }
 
@@ -589,10 +590,10 @@ h3 {
 .track-index {
   align-self: start;
   padding-top: 0.42rem;
-  color: #777c82;
-  font-size: 0.58rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+  color: #aaa69c;
+  font-size: 0.65rem;
+  font-weight: 500;
+  font-family: var(--numeric-font);
   letter-spacing: 0.08em;
   text-align: center;
 }
@@ -608,12 +609,12 @@ h3 {
   align-self: start;
   width: 2.6rem;
   height: 2.6rem;
-  color: var(--amber);
+  color: var(--cream);
   background: var(--hardware-surface);
-  border: 1px solid #555b62;
-  border-radius: 0.4rem;
+  border: 1px solid #5a5a52;
+  border-radius: 0.28rem;
   box-shadow: var(--hardware-shadow);
-  font-weight: 900;
+  font-weight: 700;
   transition:
     background 120ms ease,
     filter 120ms ease,
@@ -639,23 +640,23 @@ h3 {
 }
 
 .play-button:not(:disabled):active {
-  background: #23272c;
+  background: var(--panel);
   box-shadow: inset 0 0.12rem 0.2rem rgb(0 0 0 / 38%);
 }
 
 .track-row.selected .play-button {
-  color: #ffd66f;
+  color: var(--amber);
   border-color: var(--amber);
   box-shadow:
     var(--hardware-shadow),
-    0 0 0 1px rgb(242 193 78 / 24%);
+    0 0 0 1px rgb(232 168 73 / 24%);
 }
 
 .track-row.selected .play-button:not(:disabled):active {
-  background: #23272c;
+  background: var(--panel);
   box-shadow:
     inset 0 0.12rem 0.2rem rgb(0 0 0 / 38%),
-    0 0 0 1px rgb(242 193 78 / 24%);
+    0 0 0 1px rgb(232 168 73 / 24%);
 }
 
 .track-main {
@@ -683,18 +684,23 @@ h3 {
   min-width: 0;
   margin-bottom: 0;
   overflow: hidden;
+  font-family: inherit;
   font-size: 1.02rem;
-  font-weight: 800;
+  font-weight: 500;
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.track-row.selected h3 {
+  font-weight: 700;
 }
 
 .track-secondary {
   display: flex;
   align-items: center;
   min-width: 0;
-  color: #9fa3a8;
+  color: var(--subdued);
   font-size: 0.76rem;
   line-height: 1.2;
 }
@@ -711,11 +717,10 @@ h3 {
 }
 
 .track-secondary > span {
-  color: #686d73;
+  color: #99978e;
 }
 
 .track-meta p,
-.choose-track,
 .track-status {
   color: var(--subdued);
 }
@@ -728,7 +733,7 @@ h3 {
   justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
-  color: #b8a56f;
+  color: #b7af9d;
 }
 
 .track-source-link svg {
@@ -745,7 +750,8 @@ h3 {
   padding-top: 0.02rem;
   color: var(--cream);
   font-size: 0.86rem;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--numeric-font);
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -758,9 +764,9 @@ h3 {
   display: block;
   width: 100%;
   height: 4.6rem;
-  background: #15171a;
-  border: 1px solid #363a40;
-  border-radius: 0.4rem;
+  background: #191917;
+  border: 1px solid #3a3a34;
+  border-radius: 0.28rem;
 }
 
 .waveform-hover-marker {
@@ -830,18 +836,9 @@ h3 {
 
 .empty-state strong {
   color: var(--cream);
-  font-family: 'Space Grotesk Variable', sans-serif;
+  font-family: var(--display-font);
+  font-weight: 600;
   font-size: 1.15rem;
-}
-
-.choose-track {
-  min-height: 2.9rem;
-  margin: 0.85rem 0.7rem;
-  padding: 0.8rem 0.75rem;
-  background: linear-gradient(180deg, #0c0d0e, #151719);
-  border: 1px solid #373a3e;
-  border-radius: 0.22rem;
-  box-shadow: inset 0 0.18rem 0.45rem rgb(0 0 0 / 65%);
 }
 
 .meter-bank {
@@ -865,7 +862,7 @@ h3 {
     linear-gradient(180deg, rgb(255 239 184 / 26%), transparent 38%),
     radial-gradient(ellipse at 50% 105%, #ffd08b 0 34%, #f3a75b 78%, #ce6736);
   border: clamp(0.28rem, 0.65vw, 0.42rem) solid #08090a;
-  border-radius: 0.35rem;
+  border-radius: 0.25rem;
   outline: 1px solid #414346;
   box-shadow:
     inset 0 0.16rem 0.18rem rgb(255 255 255 / 34%),
@@ -991,7 +988,7 @@ h3 {
   margin-right: 0.1rem;
   padding: 0;
   place-items: center;
-  color: #e7e4dc;
+  color: var(--cream);
   background: transparent;
   border: 0;
 }
@@ -1001,7 +998,7 @@ h3 {
   height: 0.9rem;
   padding: 0.08rem;
   background: var(--hardware-surface);
-  border: 1px solid #555b62;
+  border: 1px solid #5a5a52;
   border-radius: 0.1rem;
   box-shadow: var(--hardware-shadow);
   fill: currentcolor;
@@ -1012,7 +1009,7 @@ h3 {
 }
 
 .piano-stereo-cycle:active svg {
-  background: #23272c;
+  background: var(--panel);
   box-shadow: inset 0 0.08rem 0.14rem rgb(0 0 0 / 38%);
 }
 
@@ -1041,7 +1038,7 @@ h3 {
   border-radius: 0.1rem;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
   font-size: 0.47rem;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -1101,7 +1098,7 @@ h3 {
   background:
     linear-gradient(
       100deg,
-      rgb(255 255 255 / 12%),
+      rgb(255 255 255 / 8%),
       transparent 24% 68%,
       rgb(0 0 0 / 55%)
     ),
@@ -1207,10 +1204,10 @@ h3 {
   width: var(--deck-control-width);
   height: clamp(1.9rem, 3vw, 2.2rem);
   padding-inline: clamp(0.16rem, 0.7vw, 0.62rem);
-  color: #e7ddc1;
+  color: var(--cream);
   background: var(--hardware-surface);
-  border: 1px solid #555b62;
-  border-radius: 0.35rem;
+  border: 1px solid #5a5a52;
+  border-radius: 0.25rem;
   box-shadow: var(--hardware-shadow);
   transition:
     background 120ms ease,
@@ -1240,7 +1237,7 @@ h3 {
   /* Blooms as well as changes hue, so lit and unlit differ in brightness rather
      than colour alone. */
   box-shadow:
-    0 0 0 1px #111315,
+    0 0 0 1px var(--case),
     0 0 0.3rem var(--amber);
 }
 
@@ -1260,7 +1257,7 @@ h3 {
 }
 
 .deck-button:not(:disabled):active {
-  background: #23272c;
+  background: var(--panel);
   box-shadow: inset 0 0.12rem 0.2rem rgb(0 0 0 / 38%);
 }
 
@@ -1301,8 +1298,8 @@ h3 {
   justify-content: center;
   gap: clamp(0.28rem, 0.65vw, 0.45rem);
   padding: 0.28rem;
-  background: #111315;
-  border: 1px solid #383c41;
+  background: var(--case);
+  border: 1px solid #3c3c36;
   border-radius: 0.48rem;
   box-shadow: inset 0 0.14rem 0.3rem rgb(0 0 0 / 55%);
 }
@@ -1313,12 +1310,12 @@ h3 {
   width: var(--transport-control-width);
   height: auto;
   aspect-ratio: 1;
-  color: #e7ddc1;
+  color: var(--cream);
   background: var(--hardware-surface);
-  border: 1px solid #555b62;
-  border-radius: 0.35rem;
+  border: 1px solid #5a5a52;
+  border-radius: 0.25rem;
   box-shadow: var(--hardware-shadow);
-  font-weight: 800;
+  font-weight: 700;
   transition:
     background 120ms ease,
     filter 120ms ease,
@@ -1330,7 +1327,7 @@ h3 {
 }
 
 .transport button:not(:disabled):active {
-  background: #23272c;
+  background: var(--panel);
   box-shadow: inset 0 0.12rem 0.2rem rgb(0 0 0 / 38%);
 }
 
@@ -1399,7 +1396,7 @@ h3 {
   height: var(--volume-knob-size);
   touch-action: none;
   background: var(--hardware-surface);
-  border: 1px solid #555b62;
+  border: 1px solid #5a5a52;
   border-radius: 50%;
   box-shadow: var(--hardware-shadow);
   cursor: ns-resize;
@@ -1473,7 +1470,7 @@ h3 {
   margin-top: 2.25rem;
   padding: 1.3rem 0 0;
   color: var(--subdued);
-  border-top: 1px solid #3d4146;
+  border-top: 1px solid var(--line);
   font-size: 0.78rem;
 }
 
@@ -1487,11 +1484,10 @@ h3 {
 .site-footer nav a,
 .site-footer button {
   padding: 0;
-  color: #9a9ea3;
+  color: var(--subdued);
   background: transparent;
   border: 0;
-  font-family: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -0.01em;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -1499,7 +1495,7 @@ h3 {
 
 .site-footer nav a:hover,
 .site-footer button:hover {
-  color: #d0d2d5;
+  color: #d3d0c7;
 }
 
 .about-dialog[open] {
@@ -1538,12 +1534,12 @@ h3 {
       #070809 0.08rem 0.18rem,
       transparent 0.2rem
     ),
-    linear-gradient(160deg, #26282a 0%, #111315 45%, #08090a 100%);
+    linear-gradient(160deg, #292925, #191917 65%, #131311);
   border: 2px solid #070809;
-  border-top-color: #55595d;
-  border-radius: 0.55rem;
+  border-top-color: #585850;
+  border-radius: 0.45rem;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 12%),
+    inset 0 1px 0 rgb(255 255 255 / 8%),
     inset 0 -0.35rem 0.8rem rgb(0 0 0 / 48%),
     0 2rem 6rem rgb(0 0 0 / 65%);
   animation: about-seat 160ms ease-out;
@@ -1561,7 +1557,7 @@ h3 {
   justify-content: space-between;
   gap: 1rem;
   padding: clamp(1rem, 3vw, 1.5rem) clamp(1.1rem, 3vw, 1.6rem) 1rem;
-  border-bottom: 1px solid #3d4146;
+  border-bottom: 1px solid var(--line);
 }
 
 .about-masthead .section-kicker {
@@ -1580,7 +1576,7 @@ h3 {
   place-items: center;
   color: var(--cream);
   background: var(--hardware-surface);
-  border: 1px solid #555b62;
+  border: 1px solid #5a5a52;
   border-radius: 50%;
   box-shadow: var(--hardware-shadow);
   font-size: 1.35rem;
@@ -1598,7 +1594,7 @@ h3 {
 }
 
 .about-close:active {
-  background: #23272c;
+  background: var(--panel);
   box-shadow: inset 0 0.12rem 0.2rem rgb(0 0 0 / 38%);
 }
 
@@ -1622,16 +1618,16 @@ h3 {
   margin: 0;
   padding-top: 0.15rem;
   color: var(--amber);
-  font-family: 'Inter Variable', ui-sans-serif, sans-serif;
+  font-family: var(--display-font);
   font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .about-row-body p {
   margin: 0;
-  color: #d0d2d5;
+  color: #d3d0c7;
   line-height: 1.65;
 }
 
@@ -1646,9 +1642,9 @@ h3 {
 .about-notice-group h4 {
   margin: 0 0 0.5rem;
   color: #9da2a8;
-  font-family: 'Inter Variable', ui-sans-serif, sans-serif;
+  font-family: var(--display-font);
   font-size: 0.66rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1676,7 +1672,7 @@ h3 {
   flex: 0 0 auto;
   color: #8d9298;
   font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--numeric-font);
 }
 
 .visually-hidden {
@@ -1723,7 +1719,7 @@ h3 {
     filter: brightness(0.82);
     box-shadow:
       inset 0 0.08rem 0.12rem rgb(255 255 255 / 36%),
-      0 0 0 2px #111315,
+      0 0 0 2px var(--case),
       0 0 0.35rem rgb(255 57 73 / 58%);
   }
 
@@ -1731,7 +1727,7 @@ h3 {
     filter: brightness(1.18);
     box-shadow:
       inset 0 0.08rem 0.12rem rgb(255 255 255 / 58%),
-      0 0 0 2px #111315,
+      0 0 0 2px var(--case),
       0 0 1rem rgb(255 57 73 / 94%);
   }
 }

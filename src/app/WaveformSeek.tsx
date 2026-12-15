@@ -22,9 +22,9 @@ type WaveformSeekProps = {
 
 const waveformPalette = {
   ...channelPalette,
-  divider: '#34383d',
-  playhead: '#f4e7c3',
-  unplayed: '#111315',
+  divider: '#3c3c36',
+  playhead: '#e8e3d5',
+  unplayed: '#161614',
 } as const;
 
 const CHANNELS = ['A', 'B', 'C'] as const;
@@ -175,7 +175,7 @@ export function WaveformSeek({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rangeRef = useRef<HTMLInputElement>(null);
   const hoverMarkerRef = useRef<HTMLSpanElement>(null);
-  const pointerActive = useRef(false);
+  const activePointer = useRef<number | null>(null);
   const previewRef = useRef<number | undefined>(undefined);
   const staticLayer = useRef<StaticLayer | undefined>(undefined);
   const drawStaticLayerInline = useRef(false);
@@ -371,26 +371,29 @@ export function WaveformSeek({
           }
         }}
         onPointerLeave={hideHoverMarker}
-        onPointerDown={() => {
-          pointerActive.current = true;
+        onPointerDown={(event) => {
+          if (event.button !== 0 || activePointer.current !== null) return;
+          activePointer.current = event.pointerId;
           previewRef.current = position;
           setPreview(position);
         }}
-        onPointerUp={() => {
-          pointerActive.current = false;
+        onPointerUp={(event) => {
+          if (activePointer.current !== event.pointerId) return;
+          activePointer.current = null;
           const committed = previewRef.current ?? position;
           previewRef.current = undefined;
           setPreview(undefined);
           onCommit(committed);
         }}
-        onPointerCancel={() => {
-          pointerActive.current = false;
+        onPointerCancel={(event) => {
+          if (activePointer.current !== event.pointerId) return;
+          activePointer.current = null;
           previewRef.current = undefined;
           setPreview(undefined);
         }}
         onInput={(event) => {
           const value = event.currentTarget.valueAsNumber;
-          if (pointerActive.current) {
+          if (activePointer.current !== null) {
             previewRef.current = value;
             setPreview(value);
           } else onCommit(value);

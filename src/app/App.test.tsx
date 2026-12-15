@@ -1,4 +1,10 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -172,6 +178,35 @@ describe('App', () => {
     }
   });
 
+  it('blocks scrolling on held Space but leaves modified shortcuts alone', async () => {
+    vi.stubGlobal('AudioContext', vi.fn());
+    vi.stubGlobal('crypto', { subtle: {} });
+    localStorage.setItem(
+      PLAYER_STORAGE_KEY,
+      JSON.stringify({
+        schemaVersion: 1,
+        selectedTrackId: 'solitude',
+        positionSeconds: 0,
+        volume: 0.8,
+        shuffle: false,
+      }),
+    );
+    try {
+      render(<App catalogLoader={() => Promise.resolve(catalogWithTrack)} />);
+      await screen.findByText('- Solitude | Pator');
+      const space = { code: 'Space', key: ' ' };
+      expect(fireEvent.keyDown(document.body, { ...space, repeat: true })).toBe(
+        false,
+      );
+      expect(
+        fireEvent.keyDown(document.body, { ...space, shiftKey: true }),
+      ).toBe(true);
+      expect(AudioContext).not.toHaveBeenCalled();
+    } finally {
+      localStorage.removeItem(PLAYER_STORAGE_KEY);
+    }
+  });
+
   it('keeps the main play button enabled before a track is selected', async () => {
     vi.stubGlobal('AudioContext', vi.fn());
     vi.stubGlobal('crypto', { subtle: {} });
@@ -181,6 +216,7 @@ describe('App', () => {
     expect(
       await screen.findByRole('button', { name: 'Play first track' }),
     ).toBeEnabled();
+    expect(screen.getByText('- Pick a track')).toHaveClass('on-air-track');
   });
 
   it('enters and exits distraction-free mode without fullscreen support', async () => {

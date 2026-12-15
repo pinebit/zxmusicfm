@@ -23,14 +23,19 @@ const browserNotices = [
   },
   { name: 'Zod', license: 'MIT', url: 'https://github.com/colinhacks/zod' },
   {
-    name: 'Inter Variable',
+    name: 'IBM Plex Sans',
     license: 'SIL Open Font License 1.1',
-    url: 'https://fontsource.org/fonts/inter',
+    url: 'https://fontsource.org/fonts/ibm-plex-sans',
   },
   {
-    name: 'Space Grotesk Variable',
+    name: 'IBM Plex Sans Condensed',
     license: 'SIL Open Font License 1.1',
-    url: 'https://fontsource.org/fonts/space-grotesk',
+    url: 'https://fontsource.org/fonts/ibm-plex-sans-condensed',
+  },
+  {
+    name: 'IBM Plex Mono',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://fontsource.org/fonts/ibm-plex-mono',
   },
   {
     name: 'ym2149-rs',

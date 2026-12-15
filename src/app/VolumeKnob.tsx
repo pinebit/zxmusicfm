@@ -73,7 +73,7 @@ export function VolumeKnob({ value, disabled, onChange }: VolumeKnobProps) {
           }
         }}
         onPointerDown={(event) => {
-          if (disabled) return;
+          if (disabled || event.button !== 0 || gesture.current) return;
           event.currentTarget.setPointerCapture(event.pointerId);
           gesture.current = {
             pointerId: event.pointerId,
@@ -98,8 +98,10 @@ export function VolumeKnob({ value, disabled, onChange }: VolumeKnobProps) {
             onChange(percent, false);
           }
         }}
-        onPointerCancel={() => {
-          gesture.current = undefined;
+        onLostPointerCapture={(event) => {
+          if (gesture.current?.pointerId === event.pointerId) {
+            gesture.current = undefined;
+          }
         }}
       >
         <span aria-hidden="true" />

@@ -375,7 +375,7 @@ export function PianoKeyboard({
                   <span
                     aria-hidden="true"
                     style={{
-                      background: enabled ? channelPalette[channel] : '#111315',
+                      background: enabled ? channelPalette[channel] : '#161614',
                       borderColor: channelPalette[channel],
                       color: enabled ? '#17191b' : channelPalette[channel],
                     }}

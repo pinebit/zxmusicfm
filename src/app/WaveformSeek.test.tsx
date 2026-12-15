@@ -97,6 +97,30 @@ const playingAdapter = {
 };
 
 describe('WaveformSeek', () => {
+  it('commits only the primary drag that started on this range', () => {
+    const onCommit = vi.fn();
+    const { getByRole } = render(
+      <WaveformSeek
+        waveform={undefined}
+        duration={120}
+        position={0}
+        showPosition={false}
+        disabled={false}
+        label="Seek test track"
+        onCommit={onCommit}
+      />,
+    );
+    const range = getByRole('slider');
+    fireEvent.pointerDown(range, { pointerId: 1, button: 2 });
+    fireEvent.pointerUp(range, { pointerId: 1, button: 2 });
+    fireEvent.pointerDown(range, { pointerId: 2, button: 0 });
+    fireEvent.input(range, { target: { value: '42' } });
+    fireEvent.pointerUp(range, { pointerId: 3 });
+    expect(onCommit).not.toHaveBeenCalled();
+    fireEvent.pointerUp(range, { pointerId: 2 });
+    expect(onCommit).toHaveBeenCalledExactlyOnceWith(42);
+  });
+
   it('aggregates every source bucket into responsive display bars', () => {
     const peaks = new Int8Array(WAVEFORM_BUCKET_COUNT * 2);
     for (let bucket = 0; bucket < WAVEFORM_BUCKET_COUNT / 2; bucket += 1) {

@@ -1,9 +1,26 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { VolumeKnob } from './VolumeKnob.tsx';
 
 describe('VolumeKnob', () => {
+  it('ignores right drags, competing pointers and motion after capture loss', () => {
+    const onChange = vi.fn();
+    render(<VolumeKnob value={50} disabled={false} onChange={onChange} />);
+    const knob = screen.getByRole('slider');
+    knob.setPointerCapture = vi.fn();
+    fireEvent.pointerDown(knob, { pointerId: 1, button: 2 });
+    fireEvent.pointerMove(knob, { pointerId: 1, clientX: 15 });
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.pointerDown(knob, { pointerId: 2, button: 0 });
+    fireEvent.pointerDown(knob, { pointerId: 3, button: 0 });
+    fireEvent.pointerMove(knob, { pointerId: 2, clientX: 15 });
+    expect(onChange).toHaveBeenCalledWith(60, true);
+    fireEvent.lostPointerCapture(knob, { pointerId: 2 });
+    fireEvent.pointerMove(knob, { pointerId: 2, clientX: 30 });
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
   it('maps volume onto the same 270-degree range as the knob pointer', () => {
     const { rerender } = render(
       <VolumeKnob value={0} disabled={false} onChange={vi.fn()} />,

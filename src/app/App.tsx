@@ -307,7 +307,11 @@ function PlayerApplication({
       }
       if (
         event.code !== 'Space' ||
-        event.repeat ||
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
         isInteractiveTarget(event.target) ||
         snapshot.selectedTrackId === null ||
         !capable
@@ -315,6 +319,7 @@ function PlayerApplication({
         return;
       }
       event.preventDefault();
+      if (event.repeat) return;
       if (snapshot.status === 'playing') controller.pause();
       else controller.playSelected();
     };
@@ -637,12 +642,11 @@ function PlayerApplication({
               >
                 <span className="on-air-lamp" aria-hidden="true" />
                 <span className="on-air-label">ON AIR</span>
-                {selectedTrack ? (
-                  <span className="on-air-track">
-                    {' - '}
-                    {selectedTrack.title} | {selectedTrack.author}
-                  </span>
-                ) : null}
+                <span className="on-air-track">
+                  {selectedTrack
+                    ? `- ${selectedTrack.title} | ${selectedTrack.author}`
+                    : '- Pick a track'}
+                </span>
               </p>
               <span className="on-air-progress" aria-hidden="true">
                 <span
@@ -677,9 +681,6 @@ function PlayerApplication({
               </button>
             ) : null}
           </div>
-          {selectedTrack === undefined ? (
-            <p className="choose-track">Choose a track to start listening.</p>
-          ) : null}
           <ChannelMeters
             adapter={controller.getAdapter()}
             playing={snapshot.status === 'playing'}
